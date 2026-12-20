@@ -6,18 +6,27 @@
 
 # ToxMCP Suite
 
-**ToxMCP** is the **public suite hub** for **guardrailed, auditable MCP servers** across computational toxicology, exposure science, mechanistic reasoning, QSAR workflows, ADMET utilities, and downstream kinetic modeling.
+**ToxMCP connects AI assistants to tools for computational toxicology, exposure assessment and PBPK modelling.** Its open-source Model Context Protocol (MCP) servers let assessors run analyses and review the inputs, assumptions and results.
 
-If you want the single best place to follow the public suite, module launches, and onboarding path, **star this repo**.
+[Getting started](#getting-started) · [All modules](#public-suite-today) · [ToxMCP preprint](https://doi.org/10.64898/2026.02.06.703989) · [Citation](./CITATION.cff) · [Support](./SUPPORT.md)
 
-- Preprint (bioRxiv): https://doi.org/10.64898/2026.02.06.703989
-- Citation metadata: [`CITATION.cff`](./CITATION.cff)
+- **Estimate external exposure** from [product use](https://github.com/ToxMCP/direct-use-exposure-mcp) or screen [dietary intake](https://github.com/ToxMCP/dietary-exposure-mcp) using food consumption and residue data.
+- **Simulate internal exposure** with [physiologically based pharmacokinetic (PBPK) models](https://github.com/ToxMCP/pbpk-mcp) to see how concentrations change over time.
+- **Investigate biological effects** using [EPA CompTox](https://github.com/ToxMCP/comptox-mcp) bioactivity data and [adverse outcome pathways](https://github.com/ToxMCP/aop-mcp).
+- **Compare read-across candidates** in the [OECD QSAR Toolbox](https://github.com/ToxMCP/oqt-mcp) and explore [predicted ADMET properties](https://github.com/ToxMCP/admetlab-mcp).
 
-## Why Star This Repo?
+<details>
+<summary>Worked example · Can we reuse a skin absorption study after reformulating a sunscreen?</summary>
 
-- It is the **canonical public index** for the ToxMCP suite.
-- It is the best place to track **which modules are public now** versus still in progress.
-- It is the suite-level home for **docs, architecture, quickstart guidance, and contribution links**.
+Using a ToxMCP research build, in4R reproduced the [EU committee’s published margin of safety](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=59) of **8,986** for a lotion with 5% benzophenone-4. We reviewed the published results for all 12 skin samples. Four fell outside the committee’s recovery range, including the one with the highest absorption.
+
+The [study](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=18) tested one formulation. Average recovery of the applied dose was 96.9%, within the committee’s 85–115% range. The committee accounted for the variability between samples when it chose [0.46% dermal absorption](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=21).
+
+For a new formula, the assessor needs to check whether changes to the ingredients could alter how much of the UV filter penetrates the skin.
+
+</details>
+
+[in4R](https://www.in4r.ai/services/toxicology-ai-agents) founder [Ivo Djidrovski, PhD](https://www.in4r.ai/founder) develops ToxMCP and helps safety assessors connect these tools to their AI assistants.
 
 ## Architecture
 
