@@ -1,117 +1,119 @@
-[![Release](https://img.shields.io/github/v/release/ToxMCP/toxmcp?sort=semver)](https://github.com/ToxMCP/toxmcp/releases)
-[![GitHub stars](https://img.shields.io/github/stars/ToxMCP/toxmcp?style=social)](https://github.com/ToxMCP/toxmcp/stargazers)
-[![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.02.06.703989-blue)](https://doi.org/10.64898/2026.02.06.703989)
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-JSON--RPC-informational)](https://modelcontextprotocol.io/)
+# ToxMCP
 
-# ToxMCP Suite
+**ToxMCP connects AI assistants to scientific tools for computational toxicology and next-generation risk assessment (NGRA).**
 
-**ToxMCP connects AI assistants to tools for computational toxicology, exposure assessment and PBPK modelling.** Its open-source Model Context Protocol (MCP) servers let assessors run analyses and review the inputs, assumptions and results.
+Use nine open-source Model Context Protocol (MCP) servers to estimate exposure, run physiologically based pharmacokinetic (PBPK) models, examine bioactivity data and review evidence for read-across.
 
-[Getting started](#getting-started) · [All modules](#public-suite-today) · [ToxMCP preprint](https://doi.org/10.64898/2026.02.06.703989) · [Citation](./CITATION.cff) · [Support](./SUPPORT.md)
+[Ivo Djidrovski, PhD](https://www.in4r.ai/founder), founder of [in4R](https://www.in4r.ai), develops ToxMCP.
 
-- **Estimate external exposure** from [product use](https://github.com/ToxMCP/direct-use-exposure-mcp) or screen [dietary intake](https://github.com/ToxMCP/dietary-exposure-mcp) using food consumption and residue data.
-- **Simulate internal exposure** with [physiologically based pharmacokinetic (PBPK) models](https://github.com/ToxMCP/pbpk-mcp) to see how concentrations change over time.
-- **Investigate biological effects** using [EPA CompTox](https://github.com/ToxMCP/comptox-mcp) bioactivity data and [adverse outcome pathways](https://github.com/ToxMCP/aop-mcp).
-- **Compare read-across candidates** in the [OECD QSAR Toolbox](https://github.com/ToxMCP/oqt-mcp) and explore [predicted ADMET properties](https://github.com/ToxMCP/admetlab-mcp).
+[Worked examples](#worked-examples) · [Choose a tool](#public-suite-today) · [Getting started](#getting-started) · [Preprint](https://doi.org/10.64898/2026.02.06.703989) · [Work with in4R](#work-with-in4r)
+
+![An AI assistant uses the Model Context Protocol to call selected ToxMCP tools for exposure and fate, kinetics and ADMET, chemical evidence or biological evidence. A safety assessor checks sources, assumptions and uncertainty.](./assets/toxmcp-architecture.svg)
+
+## Worked examples
+
+### Can kidney exposure double while plasma exposure barely changes?
+
+In a [synthetic PBPK example](https://github.com/ToxMCP/pbpk-mcp#readme), two simulations used the same one-hour infusion. Only the kidney-to-plasma partition coefficient changed, from 2.4 to 4.8.
+
+The 24-hour area under the concentration–time curve **nearly doubled in kidney tissue**, rising from 55.3 to 110.5 µM·h. In plasma it changed by **less than 0.02%**.
+
+The [plasma curves](https://github.com/ToxMCP/pbpk-mcp/blob/main/assets/pbpk-tissue-exposure.svg) alone would hide the difference. If the kidney is the tissue of interest, what evidence supports that coefficient? The [model](https://github.com/ToxMCP/pbpk-mcp/blob/94703454b7fe2eb721731db88681dfe05fa1ea94/reference_models/reference_compound_population_rxode2_model.R) illustrates sensitivity to an assumption. It cannot establish kidney injury.
+
+### Can we reuse a skin absorption study after reformulating a sunscreen?
+
+Using a research build of ToxMCP, in4R reproduced the [margin of safety of 8,986](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=59) that the EU’s Scientific Committee on Consumer Safety (SCCS) reported for a lotion with 5% benzophenone-4.
+
+The average recovery of the applied dose was 96.9%, within the committee’s 85–115% range. Yet **four of the 12 skin samples fell outside that range**, including the one with the highest absorption. The SCCS accounted for the variability when it chose [0.46% dermal absorption](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=21).
+
+The [study tested one formulation](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=18). For a new lotion, the question is whether changing the other ingredients could alter how much of the UV filter penetrates the skin.
+
+## Public suite today
+
+You can use the modules individually or together. Select a module for examples or follow its setup guide.
+
+| Module | What can I check? | Setup |
+| --- | --- | --- |
+| [Direct-Use Exposure](https://github.com/ToxMCP/direct-use-exposure-mcp#readme) | Could a new spray nozzle use less cleaner but release more of an ingredient into the air? | [Guide](https://github.com/ToxMCP/direct-use-exposure-mcp#quick-start) |
+| [Dietary Exposure](https://github.com/ToxMCP/dietary-exposure-mcp#readme) | Why might milk contribute more than apples to a child’s intake of a contaminant? | [Guide](https://github.com/ToxMCP/dietary-exposure-mcp#quick-start) |
+| [Environmental Fate](https://github.com/ToxMCP/environmental-fate-mcp#readme) | Could a water sample taken at month-end miss the peak concentration? | [Guide](https://github.com/ToxMCP/environmental-fate-mcp#quick-start) |
+| [PBPK](https://github.com/ToxMCP/pbpk-mcp#readme) | Which assumptions change a prediction of tissue exposure? | [Guide](https://github.com/ToxMCP/pbpk-mcp#quick-start) |
+| [ADMETlab](https://github.com/ToxMCP/admetlab-mcp#readme) | Which predicted permeability values need experimental follow-up? | [Guide](https://github.com/ToxMCP/admetlab-mcp#quick-start) |
+| [EPA CompTox](https://github.com/ToxMCP/comptox-mcp#readme) | Did two assays with apparently conflicting results test the same biological activity? | [Guide](https://github.com/ToxMCP/comptox-mcp#quick-start) |
+| [OECD QSAR Toolbox (O-QT)](https://github.com/ToxMCP/oqt-mcp#readme) | Which analogues support read-across for this endpoint, and why? | [Guide](https://github.com/ToxMCP/oqt-mcp#quick-start) |
+| [AOP](https://github.com/ToxMCP/aop-mcp#readme) | Which links in an adverse outcome pathway have supporting assay data? | [Guide](https://github.com/ToxMCP/aop-mcp#quick-start) |
+| [Epigenomics](https://github.com/ToxMCP/epigenomics-mcp#readme) | Does the study design support a dose–response analysis of chromatin accessibility? | [Guide](https://github.com/ToxMCP/epigenomics-mcp#quickstart-tldr) |
+
+## Work with in4R
+
+How much time could an AI assistant save on a review your team already knows well? In a [pilot with in4R](https://www.in4r.ai/pilot), compare the assistant’s work with a completed assessment. Check which sources it found, what it missed and how much time your experts spent verifying the result.
+
+Ivo helps teams [connect ToxMCP to their AI assistants](https://www.in4r.ai/services/toxicology-ai-agents), [design next-generation risk assessments](https://www.in4r.ai/services/next-generation-risk-assessment) and [train assessors to evaluate AI outputs](https://www.in4r.ai/training).
+
+## Getting started
+
+1. **Pick one question.** Choose a [module](#public-suite-today) and read its example. You can do this without installing software.
+2. **Install one module.** Each has its own releases. Follow the setup instructions for the version you choose.
+3. **Verify the result.** Run the module’s verification steps with public or synthetic inputs. Compare the output with its source before connecting the module to an assistant.
 
 <details>
-<summary>Worked example · Can we reuse a skin absorption study after reformulating a sunscreen?</summary>
+<summary>Access, software and release notes</summary>
 
-Using a ToxMCP research build, in4R reproduced the [EU committee’s published margin of safety](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=59) of **8,986** for a lotion with 5% benzophenone-4. We reviewed the published results for all 12 skin samples. Four fell outside the committee’s recovery range, including the one with the highest absorption.
-
-The [study](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=18) tested one formulation. Average recovery of the applied dose was 96.9%, within the committee’s 85–115% range. The committee accounted for the variability between samples when it chose [0.46% dermal absorption](https://health.ec.europa.eu/document/download/3784d1dc-0a4b-4177-ac2c-0a426f68de7d_en?filename=sccs_o_283.pdf#page=21).
-
-For a new formula, the assessor needs to check whether changes to the ingredients could alter how much of the UV filter penetrates the skin.
+- **EPA CompTox** needs an [EPA API key](https://www.epa.gov/comptox-tools/computational-toxicology-and-exposure-apis-about) for live data. **AOP** uses AOP-Wiki and AOP-DB. **ADMETlab** relies on the ADMETlab 3.0 service, which may limit requests.
+- **O-QT** connects to a running OECD QSAR Toolbox WebAPI instance that you provide. **PBPK** needs a local runtime for the model you choose, such as PK-Sim, MoBi or `rxode2`.
+- For release files and verification instructions, see [Direct-Use Exposure](https://github.com/ToxMCP/direct-use-exposure-mcp/releases/latest), [Dietary Exposure](https://github.com/ToxMCP/dietary-exposure-mcp/releases/latest), [Environmental Fate](https://github.com/ToxMCP/environmental-fate-mcp/releases/latest) and [Epigenomics](https://github.com/ToxMCP/epigenomics-mcp/releases/latest).
 
 </details>
 
-[in4R](https://www.in4r.ai/services/toxicology-ai-agents) founder [Ivo Djidrovski, PhD](https://www.in4r.ai/founder) develops ToxMCP and helps safety assessors connect these tools to their AI assistants.
+<details>
+<summary>Desktop assistants, coding agents and local HTTP services</summary>
+
+For clients that support local standard input and output (stdio), see the [CompTox setup notes](https://github.com/ToxMCP/comptox-mcp/blob/main/docs/mcp_sdk2.md) and [AOP setup notes](https://github.com/ToxMCP/aop-mcp/blob/main/docs/mcp-sdk2-migration.md#optional-stdio). Check that your installed release supports the transport your client uses.
+
+When running local HTTP services, common ports are `8000` for CompTox, `8001` for O-QT, `8002` for PBPK, `8003` for AOP and `8200` for ADMETlab. Check the module configuration for your installation.
+
+</details>
 
 ## Architecture
 
-![ToxMCP architecture](./assets/toxmcp-architecture.jpg)
+The [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) gives an AI assistant a standard way to call a tool and receive its results. Each ToxMCP server connects to the data or model it needs. This repository is a guide to the suite. Install only the modules you plan to use.
 
-## What Is MCP?
+A product-use estimate, for example, describes an external dose. Before using it in a PBPK model, check the route, units and timing. The resulting blood or tissue concentrations are model predictions.
 
-MCP (Model Context Protocol) is a standard way for LLM clients and orchestrators to call external tools over a structured interface.
-See the official MCP docs/spec: https://modelcontextprotocol.io/
+## Frequently asked questions
 
-## Public Suite Today
+**Can I use ToxMCP without an AI assistant?**
 
-| Module | What it covers | Upstream dependency | Requirements | Status | Repo |
-| --- | --- | --- | --- | --- | --- |
-| **CompTox MCP** | Identity, hazard, exposure, bioactivity, screening prioritization | EPA CompTox APIs + packaged metadata bundles | **API key required** (`CTX_API_KEY`) | Available now | [Repo](https://github.com/ToxMCP/comptox-mcp) |
-| **ADMETlab MCP** | Molecule washing, SVG rendering, ADMET prediction, CSV retrieval | ADMETlab 3.0 API | No key by default; upstream instability/rate limits may cause intermittent failures | Available now | [Repo](https://github.com/ToxMCP/admetlab-mcp) |
-| **AOP MCP** | Mechanistic pathways, scientific review, assay discovery, authoring workflows | AOP-Wiki / AOP-DB / CompTox federation | Internet access recommended; fixture fallback available for offline development | Available now | [Repo](https://github.com/ToxMCP/aop-mcp) |
-| **O-QT MCP** | OECD QSAR workflows, grouping/read-across dossiers, PDF reports | OECD QSAR Toolbox WebAPI | Requires a running QSAR Toolbox WebAPI instance (typically Windows-hosted) | Available now | [Repo](https://github.com/ToxMCP/oqt-mcp) |
-| **PBPK MCP** | PBPK simulation, qualification, verification, dossier export | Open Systems Pharmacology Suite + `rxode2` runtime | Local worker/runtime setup required (see repo deploy scripts) | Available now | [Repo](https://github.com/ToxMCP/pbpk-mcp) |
-| **Direct-Use Exposure MCP** | Auditable deterministic external-dose scenario construction, jurisdictional comparison, PBPK-ready handoff packaging | Versioned defaults, packaged archetypes, bounded worker/exchange surfaces | Python 3.12+; local install from repo release assets | Available now | [Repo](https://github.com/ToxMCP/direct-use-exposure-mcp) |
-| **Dietary Exposure MCP** | Food-mediated oral exposure screening, governed residue and consumption review, and PBPK-ready oral dose handoffs | Versioned defaults plus governed residue, consumption, reference-value, legal, and source registries | Python 3.12+; install the verified wheel from GitHub release assets; local stdio operation | Available now (`v0.1.0`; **screening only**) | [Repo](https://github.com/ToxMCP/dietary-exposure-mcp) / [Release](https://github.com/ToxMCP/dietary-exposure-mcp/releases/tag/v0.1.0) |
-| **Environmental Fate MCP** | Environmental release-to-concentration screening, scientific review, erosion/sediment transport screening, and downstream regulatory handoff packaging | Versioned defaults, packaged schemas/examples, release artifacts, and optional normalized external payloads | Python 3.12+; local install from repo release assets | Available now (`v0.5.0`) | [Repo](https://github.com/ToxMCP/environmental-fate-mcp) / [Release](https://github.com/ToxMCP/environmental-fate-mcp/releases/tag/v0.5.0) |
-| **Epigenomics MCP** | Processed epigenomic feature qualification, scientific review, and Bioactivity-PoD handoff packaging | Processed feature, design, and provenance inputs; packaged GEO fixture; optional external integration clients | Node.js 20+; local stdio or loopback HTTP; no API key for core workflows | Available now (`v0.2.1`; **qualification and handoff only**) | [Repo](https://github.com/ToxMCP/epigenomics-mcp) / [Release](https://github.com/ToxMCP/epigenomics-mcp/releases/tag/v0.2.1) |
-| **Bioactivity-PoD MCP** | Coming soon | Coming soon | Coming soon | Coming soon | [Repo](https://github.com/ToxMCP/bioactivity-pod-mcp) |
+Yes. Start with a published example or run a module’s own verification steps. Several modules also include scripts you can run directly.
 
-## Getting Started
+**What does a result tell me about safety?**
 
-The fastest way to get productive with ToxMCP is:
+ToxMCP supports research and screening. An exposure estimate, a predicted property and a measured assay result answer different questions. Review the underlying evidence and uncertainty before drawing a conclusion. A successful tool call alone cannot establish safety or regulatory acceptability.
 
-1. Pick an entry point.
-   Start with **CompTox MCP** for the most recognizable public toxicology data workflow, **Direct-Use Exposure MCP** for product-use exposure scenarios, **Dietary Exposure MCP** for food-mediated oral screening, or **Epigenomics MCP** for processed epigenomic evidence qualification.
-2. Follow that module repo’s **Quickstart TL;DR**.
-3. Run its **Verification (smoke test)** so you know the local setup is working before adding more modules.
+**Can I use raw sequencing data with Epigenomics?**
 
-### Desktop and coding agents (stdio)
+Epigenomics reviews processed features such as DNA methylation and chromatin accessibility. It does not process raw sequencing data or establish causality.
 
-**CompTox MCP** (`v0.3.0`) and **AOP MCP** (`v0.10.1`) ship a local stdio entry point, which is what desktop and coding agents such as Claude Desktop, Claude Code, Codex CLI and Gemini CLI use. Install the pinned release wheel with `uvx` and let the client start the server; there is nothing to clone or keep running. See the **Local stdio install** section in each repo: [CompTox](https://github.com/ToxMCP/comptox-mcp#local-stdio-install-desktop-and-coding-agents) · [AOP](https://github.com/ToxMCP/aop-mcp#local-stdio-install-desktop-and-coding-agents).
+**Can ToxMCP help with a regulatory submission?**
 
-The ports below apply only when you run a module as an HTTP service.
+It can help you collect evidence and document an analysis. Your team still needs to justify the choice of method, its applicability to the substance and the interpretation of the results.
 
-### Common Local Ports
+## Research and acknowledgements
 
-- CompTox MCP: http://localhost:8000
-- O-QT MCP: http://localhost:8001
-- PBPK MCP: http://localhost:8002
-- AOP MCP: http://localhost:8003
-- ADMETlab MCP: http://localhost:8200
-
-### Which one should I try first?
-
-- Choose **CompTox MCP** if you want the best first-run experience and the most recognizable toxicology dataset integration today.
-- Choose **Direct-Use Exposure MCP** if you need reviewable exposure scenarios with explicit assumptions, provenance, limitations, and fit-for-purpose framing.
-- Choose **Dietary Exposure MCP** if you need screening-only food-mediated oral exposure calculations, governed residue and consumption review, or a PBPK-ready oral dose handoff.
-- Choose **Environmental Fate MCP** if you need auditable environmental release-to-concentration screening, scalar erosion/sediment transport screening, scientific review packets, or downstream concentration handoff packages.
-- Choose **Epigenomics MCP** if you need bounded qualification of processed methylation or region-level features, explicit scientific limitations, or a governed Bioactivity-PoD handoff.
-- Add **AOP MCP**, **O-QT MCP**, or **PBPK MCP** next depending on whether the workflow needs mechanistic context, QSAR Toolbox automation, or toxicokinetic modeling.
-
-The direct-use, dietary, and environmental-fate exposure layers are now public. `Direct-Use Exposure MCP` covers deterministic product-use external-dose screening; `Dietary Exposure MCP v0.1.0` covers food-mediated oral screening and governed evidence handoffs; and `Environmental Fate MCP` covers bounded environmental release-to-concentration screening. Each remains a bounded screening service rather than a final safety or regulatory decision engine.
-
-`Epigenomics MCP v0.2.1` is also public as a qualification-and-handoff layer for already processed epigenomic evidence. It does not perform raw sequencing, methylation calling, causal inference, clinical interpretation, or final regulatory decision-making.
-
-## Docs
-
-Start with [docs/README.md](./docs/README.md) for the suite-level documentation map.
-
-## Notes
-
-- Each MCP server is versioned and released independently.
-- Some modules depend on proprietary or rate-limited upstream services. Check each module README for exact setup details.
-
-## Acknowledgements / Origins
-
-ToxMCP was developed, in part, in the context of the **VHP4Safety** project (see: https://github.com/VHP4Safety) and related research and engineering efforts.
-
-Funding: Dutch Research Council (NWO) — NWA.1292.19.272 (NWA programme)
-
-This suite integrates with third-party data sources and services (e.g., EPA CompTox, ADMETlab, AOP resources, OECD QSAR Toolbox, Open Systems Pharmacology). Those upstream resources are owned and governed by their respective providers; users are responsible for meeting any access, API key, rate limit, and license/EULA requirements described in each module.
+ToxMCP was developed in part through the [VHP4Safety project](https://github.com/VHP4Safety) and related computational toxicology research. Funding included the Dutch Research Council (NWO), grant `NWA.1292.19.272` (NWA programme).
 
 ## License
 
-Apache-2.0
+[Apache License 2.0](./LICENSE). Third-party data, models and services remain subject to their providers’ access, licensing, attribution and rate limits.
 
-## ✅ Citation
+## Citation
 
-Djidrovski, I. **ToxMCP: Guardrailed, Auditable Agentic Workflows for Computational Toxicology via the Model Context Protocol.** bioRxiv (2026). https://doi.org/10.64898/2026.02.06.703989
+Djidrovski, I. *[ToxMCP: Guardrailed, Auditable Agentic Workflows for Computational Toxicology via the Model Context Protocol](https://doi.org/10.64898/2026.02.06.703989).* bioRxiv preprint (2026).
+
+[Citation metadata](./CITATION.cff)
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @article{djidrovski2026toxmcp,
@@ -124,12 +126,12 @@ Djidrovski, I. **ToxMCP: Guardrailed, Auditable Agentic Workflows for Computatio
 }
 ```
 
-Citation metadata: [`CITATION.cff`](./CITATION.cff)
+</details>
 
 ## Contributing
 
-Please see [CONTRIBUTING.md](./CONTRIBUTING.md). If you’re not sure which repository to use, open an issue here: https://github.com/ToxMCP/toxmcp/issues
+See the [contributing guide](./CONTRIBUTING.md). If you’re unsure where to report an issue, start with [ToxMCP suite issues](https://github.com/ToxMCP/toxmcp/issues).
 
 ## Support
 
-See [SUPPORT.md](./SUPPORT.md).
+See the [documentation](./docs/README.md) and [support guide](./SUPPORT.md). Use public or fictional examples in issues. Keep credentials, client data and unpublished results private.
