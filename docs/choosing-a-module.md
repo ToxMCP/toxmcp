@@ -52,7 +52,7 @@ A quick guide for first-time users.
   release-to-concentration screening, scalar erosion/sediment transport screening,
   scientific review packets, and downstream concentration handoff packages.
   - https://github.com/ToxMCP/environmental-fate-mcp
-  - Current release: https://github.com/ToxMCP/environmental-fate-mcp/releases/tag/v0.5.0
+  - Latest release: https://github.com/ToxMCP/environmental-fate-mcp/releases/latest
 
 ## If you want food-mediated dietary exposure screening
 
@@ -61,7 +61,7 @@ A quick guide for first-time users.
   dose handoffs. It is an early `0.x` release and does not make final safety, legal, or
   regulatory decisions.
   - https://github.com/ToxMCP/dietary-exposure-mcp
-  - Current release: https://github.com/ToxMCP/dietary-exposure-mcp/releases/tag/v0.1.0
+  - Latest release: https://github.com/ToxMCP/dietary-exposure-mcp/releases/latest
 
 ## If you want processed epigenomic evidence qualification
 
@@ -71,9 +71,8 @@ A quick guide for first-time users.
   for Bioactivity-PoD workflows. It does not process raw sequencing data or make
   causal, clinical, safety, or regulatory conclusions.
   - https://github.com/ToxMCP/epigenomics-mcp
-  - Current release: https://github.com/ToxMCP/epigenomics-mcp/releases/tag/v0.2.1
+  - Latest release: https://github.com/ToxMCP/epigenomics-mcp/releases/latest
 
 ## Coming soon in the stack
 
-- **Bioactivity-PoD MCP** — coming soon.
-  - https://github.com/ToxMCP/bioactivity-pod-mcp
+- **Bioactivity-PoD MCP** — not public yet.

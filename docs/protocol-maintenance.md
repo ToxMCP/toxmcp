@@ -1,32 +1,28 @@
-# MCP compatibility and maintenance plan
+# MCP compatibility and maintenance
 
-Reviewed against the public repositories and upstream documentation on 1 October
-2026. Each module retains its existing supported transport during the current
-security maintenance work. Dependency updates alone do not establish support
-for a new protocol revision.
+Reviewed against the public repositories and package registries on 24 December
+2026. Dependency updates alone do not establish support for a new protocol
+revision.
 
-## Compatibility work to schedule
+## Current SDK status
 
-The [2026-07-28 MCP changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
-changes negotiation and discovery: clients supply version metadata per request,
+The [2026-07-28 MCP revision](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+changed negotiation and discovery: clients supply version metadata per request,
 and servers implement `server/discover` instead of relying on an initialization
-handshake. It also changes subscriptions, removes HTTP protocol sessions, and
-requires explicit result types. A major SDK update therefore needs transport
-and client interoperability checks.
+handshake. It also changed subscriptions, removed HTTP protocol sessions, and
+required explicit result types. The first SDK2 releases of eight modules shipped
+on 2 October 2026 and keep older clients working. PBPK is the exception.
 
-The [Python SDK v2 release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.0.0)
-is a candidate for Python modules. Existing v1 constraints are retained until
-the checks below pass; they are deliberate compatibility boundaries.
+| Modules | SDK in the latest release | Notes |
+| --- | --- | --- |
+| Direct-Use, Dietary, Environmental Fate | Python SDK 2.2.0 | Legacy and modern clients over stdio and HTTP. |
+| AOP, CompTox, O-QT, ADMETlab | Python SDK 2.2.0 | Modern requests use an SDK2 adapter beside the existing legacy handler. |
+| Epigenomics | TypeScript SDK 2.3.0 | `main` has moved to 2.4.0. |
+| PBPK | Existing bridge, without the official SDK | A separate SDK2 transport package under `sdk2/` is a review candidate and is not part of the release. |
 
-| Modules | Migration focus |
-| --- | --- |
-| Direct-Use, Dietary, Environmental Fate | Test the Python SDK upgrade with installed-wheel stdio and HTTP clients, existing resource URIs, and scientific contracts. |
-| Epigenomics | Review the TypeScript SDK's supported protocol revisions and transport APIs before changing its v1 dependency. Preserve authentication, origin validation, bounded requests, and Python qualification tools. |
-| AOP, CompTox, O-QT, PBPK | Inventory each bridge's discovery, error, HTTP/stdio, authentication, and job behavior before selecting an adapter or SDK migration. |
-
-Start with a separate Direct-Use prototype because its offline contracts and
-installed-wheel tests provide a bounded baseline. Expand to the other SDK-based
-modules after that baseline passes. Plan each custom bridge independently.
+Python modules pin the SDK exactly. Moving to a later 2.x version is a separate
+change for each module and needs the evidence below. Do not merge an SDK version
+bump while its protocol compatibility job fails.
 
 ## Required compatibility evidence
 
